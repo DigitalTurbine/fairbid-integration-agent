@@ -1,0 +1,16 @@
+---
+description: "Time-to-First-Impression (TTFI) FairBid iOS SDK (3.68.1) integration skill — preflight scan, SPM/Info.plist TPN resolver, UIKit/SwiftUI formats, and automated xcodebuild/Simulator verification"
+alwaysApply: false
+---
+
+# FairBid iOS Integration Rule (TTFI v3.0)
+
+When the user asks to integrate the FairBid iOS SDK (or provides an `## App Configuration` / `## Placements` / `## Networks` prompt for iOS):
+
+1. Read and strictly follow the modular skill at `.agents/skills/fairbid-ios-integration/SKILL.md` (or `.fairbid/skills/fairbid-ios-integration/SKILL.md` / `FAIRBID_IOS_AGENT.md` if installed via `--local`).
+2. Always execute the **5-Stage TTFI State Machine**:
+   - **Stage 0:** Run `bash .fairbid/scripts/preflight_ios.sh .` first to detect `.xcodeproj`/`.xcworkspace`, Swift vs ObjC, SwiftUI vs UIKit, iOS `15.0+` deployment target, mandatory `-ObjC` linker flag, `Info.plist`, and existing mediation blockers.
+   - **Stage 1:** Add `https://github.com/DigitalTurbine/FairBid-iOS-SPM` (`3.68.1`, product `FairBidSDK`), add `-ObjC` to `OTHER_LDFLAGS`, resolve `## Networks` via `python3 .fairbid/scripts/resolve_networks_ios.py --networks "..." --sdk 3.68.1 --format spm`, and pass `xcodebuild` before wiring ad UI.
+   - **Stage 2:** Set `FairBid.delegate = self` (all 4 methods required) and call `FairBid.start(withAppId:options:)` with `FYBStartOptions.logLevel = .verbose` (debug) and `OSLog(subsystem: "com.fyber.fairbid", category: "FairBidTTFI")`.
+   - **Stage 3:** Load only needed format references and avoid silent Swift bridging traps (`bannerDidFail(toLoad:withError:)`, `interstitialDidFail(toShow:withError:impressionData:)`, `rewardedDidFail(toShow:withError:impressionData:)`, `FYBBanner.show(in:options:)`, concrete `FYBNativeAdView`).
+   - **Stage 4:** Run `bash .fairbid/scripts/verify_ttfi_ios.sh . --build` (and `--sim` when Simulator is available) and fix every `[FAIL]` before returning the TTFI Integration Report.

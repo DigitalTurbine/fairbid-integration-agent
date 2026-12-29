@@ -1,0 +1,16 @@
+---
+description: "Time-to-First-Impression (TTFI) FairBid Android SDK (3.68.1) integration skill — preflight scan, TPN resolver, XML/Compose formats, and automated build/ADB verification"
+alwaysApply: false
+---
+
+# FairBid Android Integration Rule (TTFI v3.0)
+
+When the user asks to integrate the FairBid Android SDK (or provides an `## App Configuration` / `## Placements` / `## Networks` prompt for Android):
+
+1. Read and strictly follow the modular skill at `.agents/skills/fairbid-android-integration/SKILL.md` (or `.fairbid/skills/fairbid-android-integration/SKILL.md` / `FAIRBID_ANDROID_AGENT.md` if installed via `--local`).
+2. Always execute the **5-Stage TTFI State Machine**:
+   - **Stage 0:** Run `bash .fairbid/scripts/preflight.sh .` first to detect DSL, Kotlin/AGP versions, Gradle heap, Compose vs XML, `applicationId`, and existing mediation / duplicate Fyber AAR blockers.
+   - **Stage 1:** Resolve `## Networks` deterministically via `python3 .fairbid/scripts/resolve_networks.py --networks "..." --sdk 3.68.1 --dsl <kts|groovy|toml>` and pass `./gradlew :<module>:assembleDebug` before wiring ad UI.
+   - **Stage 2:** Call `FairBid.configureForAppId(appId).withFairBidListener(...).start(this)` inside the launcher `Activity.onCreate()` (never `Application`) with `FairBidTTFI` log markers and privacy helper.
+   - **Stage 3:** Load only the matching format reference (`formats-standard.md` and/or `formats-native.md`). Never call non-existent `Native.show`/`Native.getAdView`/`Native.isAvailable`/`Native.destroy`.
+   - **Stage 4:** Run `bash .fairbid/scripts/verify_ttfi.sh . --build` (and `--adb` when an Android device/emulator is connected) and fix every `[FAIL]` before returning the TTFI Integration Report.

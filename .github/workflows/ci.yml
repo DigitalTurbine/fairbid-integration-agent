@@ -1,0 +1,40 @@
+name: FairBid Integration Skills CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify single-file agents and Cursor rules are in sync
+        run: python3 scripts/build_single_file.py --check
+
+      - name: Validate shell script syntax
+        run: |
+          bash -n scripts/install.sh
+          bash -n skills/fairbid-android-integration/scripts/preflight.sh
+          bash -n skills/fairbid-android-integration/scripts/verify_ttfi.sh
+          bash -n skills/fairbid-ios-integration/scripts/preflight_ios.sh
+          bash -n skills/fairbid-ios-integration/scripts/verify_ttfi_ios.sh
+
+      - name: Run automated unit test suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke-test live public adapters_list.xml resolvers (Android + iOS)
+        run: |
+          python3 skills/fairbid-android-integration/scripts/resolve_networks.py \
+            --networks "DT Exchange,AdMob,Pangle" --dsl kts --timeout 15 >/dev/null
+          python3 skills/fairbid-ios-integration/scripts/resolve_networks_ios.py \
+            --networks "DT Exchange,AdMob,Pangle" --format spm --timeout 15 >/dev/null
