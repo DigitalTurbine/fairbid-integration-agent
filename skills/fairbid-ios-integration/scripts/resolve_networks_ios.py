@@ -104,6 +104,15 @@ def fetch_xml(sdk_version: Optional[str], local_file: Optional[str], timeout: in
         raise RuntimeError(f"Could not fetch public adapters_list.xml from {LATEST_XML_URL}: {exc}")
 
 
+LIB_NORMALIZE = {
+    "++": "-lc++",
+    "c++": "-lc++",
+    "xml2": "-lxml2",
+    "z": "-lz",
+    "sqlite3": "-lsqlite3",
+}
+
+
 def parse_dash_list(raw: str) -> List[str]:
     items = []
     for line in raw.splitlines():
@@ -112,6 +121,7 @@ def parse_dash_list(raw: str) -> List[str]:
             continue
         if s.startswith("- "):
             s = s[2:].strip()
+        s = LIB_NORMALIZE.get(s, s)
         if s and s not in items:
             items.append(s)
     return items

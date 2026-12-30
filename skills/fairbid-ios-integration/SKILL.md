@@ -30,7 +30,7 @@ description: >-
    - Read `references/troubleshooting-ttfi.md` whenever an `xcodebuild` failure, simulator crash, or `NO_FILL` occurs.
 3. **Never fall for verified FairBid iOS API & Swift-bridging traps:**
    - **Mandatory `-ObjC` linker flag:** App target `OTHER_LDFLAGS` **must** contain `-ObjC`. Without it, `FairBid.start(...)` fails with `FMPAdapter not found.` or logs `FairBid detected that an Objective-C category wasn't loaded.`
-   - **CocoaPods removed in `3.68.1`:** Use **Swift Package Manager** (`https://github.com/DigitalTurbine/FairBid-iOS-SPM`, product `FairBidSDK`). Remove legacy `pod 'FairBidSDK'` entries when upgrading.
+   - **Swift Package Manager preferred (`FairBid-iOS-SPM`):** Integrate via **Swift Package Manager** (`https://github.com/DigitalTurbine/FairBid-iOS-SPM`, product `FairBidSDK`). CocoaPods is deprecated in favor of SPM; remove existing `pod 'FairBidSDK'` entries when migrating to avoid duplicate symbols.
    - **Exact Swift delegate names (Objective-C bridging traps that compile silently and NEVER fire if misnamed!):**
      - Banner failure: `bannerDidFail(toLoad placementId: String, withError error: Error)` *(NOT `bannerDidFailToLoad`!)*
      - Interstitial failure: `interstitialDidFail(toShow placementId: String, withError error: Error, impressionData: FYBImpressionData)` *(NOT `interstitialDidFailToShow`!)*

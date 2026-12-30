@@ -19,8 +19,9 @@ Official AI coding skills and verification toolkits for integrating the **Digita
 ## Prerequisites
 
 - Your **FairBid App ID** and **Placement IDs** from the Digital Turbine Console (*Monetization → App Management*).
+- **Local tooling:** `bash`, `curl`, and `python3` (Python 3 standard library only — no external packages required) for the installer and helper scripts.
 - **Android:** Gradle / Android Studio project, Kotlin `2.1.0+` (for Kotlin apps), and `minSdk 23+` recommended (required for Native Ads and modern mediated networks).
-- **iOS:** Xcode project or Swift Package with **iOS `15.0+`** deployment target (FairBid iOS `3.68.1` is distributed via Swift Package Manager).
+- **iOS:** Xcode project or Swift Package with **iOS `15.0+`** deployment target (this workflow integrates FairBid iOS `3.68.1` via Swift Package Manager).
 
 ---
 

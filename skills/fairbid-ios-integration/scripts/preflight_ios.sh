@@ -160,7 +160,7 @@ if pbxproj and not has_objc_flag:
     blockers.append("Missing mandatory `-ObjC` in OTHER_LDFLAGS (FairBid.start fails with 'FMPAdapter not found' or unloaded Objective-C categories without `-ObjC`)")
 
 if "FairBid CocoaPods (Legacy)" in existing_sdks:
-    blockers.append("Legacy CocoaPods `pod 'FairBidSDK'` detected — CocoaPods support was removed in FairBid 3.68.1; migrate to SPM (`https://github.com/DigitalTurbine/FairBid-iOS-SPM`).")
+    blockers.append("Legacy CocoaPods `pod 'FairBidSDK'` detected — migrate to Swift Package Manager (`https://github.com/DigitalTurbine/FairBid-iOS-SPM`) to match this workflow and avoid duplicate symbols.")
 
 competing = [s for s in existing_sdks if s in {"AppLovin MAX", "AppLovin Fyber Adapter", "IronSource / LevelPlay"}]
 if competing:

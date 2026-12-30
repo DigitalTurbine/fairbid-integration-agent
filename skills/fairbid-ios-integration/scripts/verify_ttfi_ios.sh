@@ -109,7 +109,7 @@ passes = []
 # 1. FairBid SDK configured (SPM preferred)
 if re.search(r"FairBid-iOS-SPM|SPM-FairBid-iOS|FairBidSDK", meta_txt):
     if re.search(r"pod\s+['\"]FairBidSDK['\"]", pod_txt):
-        warns.append("Legacy CocoaPods `pod 'FairBidSDK'` found — CocoaPods was removed in 3.68.1; prefer SPM (`https://github.com/DigitalTurbine/FairBid-iOS-SPM`).")
+        warns.append("Legacy CocoaPods `pod 'FairBidSDK'` found — prefer Swift Package Manager (`https://github.com/DigitalTurbine/FairBid-iOS-SPM`) and remove duplicate CocoaPods entries.")
     else:
         passes.append("FairBid iOS SDK SPM dependency configured")
 else:

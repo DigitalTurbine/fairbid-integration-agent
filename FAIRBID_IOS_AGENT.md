@@ -21,7 +21,7 @@
    - Read `references/troubleshooting-ttfi.md` whenever an `xcodebuild` failure, simulator crash, or `NO_FILL` occurs.
 3. **Never fall for verified FairBid iOS API & Swift-bridging traps:**
    - **Mandatory `-ObjC` linker flag:** App target `OTHER_LDFLAGS` **must** contain `-ObjC`. Without it, `FairBid.start(...)` fails with `FMPAdapter not found.` or logs `FairBid detected that an Objective-C category wasn't loaded.`
-   - **CocoaPods removed in `3.68.1`:** Use **Swift Package Manager** (`https://github.com/DigitalTurbine/FairBid-iOS-SPM`, product `FairBidSDK`). Remove legacy `pod 'FairBidSDK'` entries when upgrading.
+   - **Swift Package Manager preferred (`FairBid-iOS-SPM`):** Integrate via **Swift Package Manager** (`https://github.com/DigitalTurbine/FairBid-iOS-SPM`, product `FairBidSDK`). CocoaPods is deprecated in favor of SPM; remove existing `pod 'FairBidSDK'` entries when migrating to avoid duplicate symbols.
    - **Exact Swift delegate names (Objective-C bridging traps that compile silently and NEVER fire if misnamed!):**
      - Banner failure: `bannerDidFail(toLoad placementId: String, withError error: Error)` *(NOT `bannerDidFailToLoad`!)*
      - Interstitial failure: `interstitialDidFail(toShow placementId: String, withError error: Error, impressionData: FYBImpressionData)` *(NOT `interstitialDidFailToShow`!)*
@@ -181,9 +181,9 @@ Verified against FairBid iOS SDK `3.68.1` public headers (`FairBid.h`) and `Fair
 
 ---
 
-### 1. Distribution: Swift Package Manager (Primary — CocoaPods Removed in 3.68.1)
+### 1. Distribution: Swift Package Manager (Recommended — Migrating Off CocoaPods)
 
-CocoaPods support (`FairBidSDK.podspec`) was removed in FairBid iOS SDK `3.68.1`. Always integrate via **Swift Package Manager (SPM)**:
+This workflow integrates FairBid iOS SDK `3.68.1` via **Swift Package Manager (SPM)** (`FairBid-iOS-SPM`), which is replacing legacy CocoaPods distribution:
 
 - **Repository URL:** `https://github.com/DigitalTurbine/FairBid-iOS-SPM`
 - **Version rule:** Exact `3.68.1` (or `from: "3.68.1"`)

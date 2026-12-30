@@ -4,9 +4,9 @@ Verified against FairBid iOS SDK `3.68.1` public headers (`FairBid.h`) and `Fair
 
 ---
 
-## 1. Distribution: Swift Package Manager (Primary — CocoaPods Removed in 3.68.1)
+## 1. Distribution: Swift Package Manager (Recommended — Migrating Off CocoaPods)
 
-CocoaPods support (`FairBidSDK.podspec`) was removed in FairBid iOS SDK `3.68.1`. Always integrate via **Swift Package Manager (SPM)**:
+This workflow integrates FairBid iOS SDK `3.68.1` via **Swift Package Manager (SPM)** (`FairBid-iOS-SPM`), which is replacing legacy CocoaPods distribution:
 
 - **Repository URL:** `https://github.com/DigitalTurbine/FairBid-iOS-SPM`
 - **Version rule:** Exact `3.68.1` (or `from: "3.68.1"`)
